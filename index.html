@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fıkıh Sınavı Çalışma Rehberi</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palette: Emerald, Gold, Sand, White */
+            --primary: #047857;
+            /* Emerald 700 */
+            --primary-dark: #064e3b;
+            /* Emerald 900 */
+            --primary-light: #d1fae5;
+            /* Emerald 100 */
+            --accent: #b45309;
+            /* Amber 700 */
+            --accent-light: #fef3c7;
+            /* Amber 100 */
+            --bg-body: #f8fafc;
+            /* Slate 50 */
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            /* Slate 800 */
+            --text-muted: #64748b;
+            /* Slate 500 */
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-dark);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .header-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        header .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .header-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .header-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: -1.5rem auto 2rem;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 20;
+        }
+
+        .search-box {
+            background: white;
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            width: 100%;
+            outline: none;
+            border-radius: 50px;
+        }
+
+        .search-box svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 1rem;
+            color: var(--text-muted);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem 4rem;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-number {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .card-content {
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .highlight-term {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Lists within cards */
+        .card ul {
+            list-style-type: none;
+            margin-top: 0.5rem;
+        }
+
+        .card ul li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .card ul li::before {
+            content: "?";
+            color: var(--accent);
+            font-weight: bold;
+            display: inline-block;
+            width: 1.2em;
+            flex-shrink: 0;
+            font-size: 0.9em;
+        }
+
+        /* Definition Grid inside Card (for Item 11) */
+        .definition-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .definition-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .definition-title {
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        /* Tags/Badges */
+        .badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        .badge-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        .footer-credit {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-badges {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Fıkıh Sınavı Notları</h1>
+            <div class="subtitle">10. Sınıf Fıkıh Dersi </div>
+
+            <div class="header-badges">
+                <div class="header-badge">🏫 Okul: Aliya İzzet Begoviç</div>
+                <div class="header-badge">👤 Yapımcı: Hamdi Şahin</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <label for="searchInput" style="display:none">Ara</label>
+        <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Soru veya konu ara...">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="grid" id="contentGrid">
+
+            <!-- 1 -->
+            <article class="card">
+                <span class="card-number">Soru 1</span>
+                <h3>Mükellef Kimdir?</h3>
+                <div class="card-content">
+                    <p><strong>Cevap:</strong> Akli dengesi yerinde olan, ergenlik çağına ulaşmış ve dinin emir ve
+                        yasakları karşısında sorumlu tutulan kişiye denir.</p>
+                    <br>
+                    <p><strong>Şartlar:</strong></p>
+                    <ul>
+                        <li>Temyiz kudretine (iyiyi kötüden ayırma gücü) sahip olmak</li>
+                        <li>Büluğa (ergenliğe) ermiş olmak</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="card">
+                <span class="card-number">Soru 2</span>
+                <h3>Hüküm Nedir?</h3>
+                <div class="card-content">
+                    <p>Fıkıh ilmi çerçevesinde mükellefin yapması veya kaçınması gereken davranışlarına ilişkin
+                        dinî-hukuki değer yargılarıdır.</p>
+                    <p style="margin-top:0.5rem"><em>Örnek:</em> Allah’ın "yapınız" veya "yapmayınız" şeklindeki
+                        emirleridir.</p>
+                </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="card">
+                <span class="card-number">Soru 3</span>
+                <h3>Şâri' (Kanun Koyucu) Ne Demektir?</h3>
+                <div class="card-content">
+                    <p>Kelime anlamı "kanun koyucu" demektir. Fıkıhta hüküm koyma yetkisine sahip asıl mercidir.</p>
+                    <br>
+                    <p><strong>Kimlerdir?</strong></p>
+                    <ul>
+                        <li><span class="highlight-term">Allah (cc)</span>: Asıl hüküm koyucu.</li>
+                        <li><span class="highlight-term">Hz. Peygamber</span>: Hükümleri tebliğ eden ve açıklayan.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 4 -->
+            <article class="card">
+                <span class="card-number">Soru 4</span>
+                <h3>Şer'i Hükümler Kaça Ayrılır?</h3>
+                <div class="card-content">
+                    <p>Şer'i hükümler konuları itibarıyla üç ana başlıkta incelenir:</p>
+                    <ul>
+                        <li><strong>İtikadi:</strong> İnanç esasları.</li>
+                        <li><strong>Amelî:</strong> Uygulama ve eylemler.</li>
+                        <li><strong>Ahlaki:</strong> Davranış güzellikleri.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 5 -->
+            <article class="card">
+                <span class="card-number">Soru 5</span>
+                <h3>Efali Mükellefin Nelerdir?</h3>
+                <div class="card-content">
+                    <p>Mükelleflerin fiilleri Hanefilere göre 7 maddeden oluşur:</p>
+                    <ul>
+                        <li>Farz</li>
+                        <li>Vacip</li>
+                        <li>Sünnet</li>
+                        <li>Mendup (Müstehap)</li>
+                        <li>Mübah</li>
+                        <li>Mekruh</li>
+                        <li>Haram</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 6 -->
+            <article class="card">
+                <span class="card-number">Soru 6</span>
+                <h3>"Eşyada Asl Olan İbahadır" Ne Demektir?</h3>
+                <div class="card-content">
+                    <p class="highlight-term">"Hakkında yasak bulunmayan her şey helaldir."</p>
+                    <p style="margin-top:10px;">Bir şeyin helal sayılması için özel bir delil aranmaz. Haram olduğuna
+                        dair açık bir yasak yoksa o şey mübah (serbest) kabul edilir.</p>
+                </div>
+            </article>
+
+            <!-- 7 -->
+            <article class="card">
+                <span class="card-number">Soru 7</span>
+                <h3>Sünnet Kavramları Nelerdir?</h3>
+                <div class="card-content">
+                    <div class="definition-item">
+                        <span class="definition-title">Sünnet-i Hüda Nedir?</span>
+                        <p>Hz. Peygamber’in hidayet ve irşat amacı taşıyan dinî söz ve fiilleridir. Fıkıhta asıl delil
+                            budur.</p>
+                    </div>
+                    <div class="definition-item">
+                        <span class="definition-title">Sünnet-i Zevaid Nedir?</span>
+                        <p>Hz. Peygamber’in beşerî (insani) alışkanlıklarıdır. Yeme, içme, giyinme tarzı gibi. Dinî bir
+                            bağlayıcılığı yoktur.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8 -->
+            <article class="card">
+                <span class="card-number">Soru 8</span>
+                <h3>Azimet ve Ruhsat Nedir?</h3>
+                <div class="card-content">
+                    <div class="definition-item">
+                        <span class="definition-title">Azimet</span>
+                        <p>Normal şartlarda herkes için geçerli olan genel ve bağlayıcı hükümler (Farzlar, haramlar).
+                        </p>
+                    </div>
+                    <div class="definition-item">
+                        <span class="definition-title">Ruhsat</span>
+                        <p>Mazeret (hastalık, yolculuk vb.) sebebiyle tanınan geçici kolaylıklardır.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 9 -->
+            <article class="card">
+                <span class="card-number">Soru 9</span>
+                <h3>Haram Liaynihi (Doğrudan Haram) Nedir?</h3>
+                <div class="card-content">
+                    <p><strong>Örnek:</strong> Parasını vererek alınan domuz eti.</p>
+                    <p><strong>Hüküm:</strong> Haramdır.</p>
+                    <p><strong>Sebep:</strong> Özündeki kötülük/zarar nedeniyle aslen yasaklanmıştır.</p>
+                </div>
+            </article>
+
+            <!-- 10 -->
+            <article class="card">
+                <span class="card-number">Soru 10</span>
+                <h3>Haram Ligayrihi (Dolaylı Haram) Nedir?</h3>
+                <div class="card-content">
+                    <p><strong>Örnek:</strong> Çalarak yenen ekmek.</p>
+                    <p><strong>Hüküm:</strong> Haramdır.</p>
+                    <p><strong>Sebep:</strong> Ekmeğin aslı helaldir ancak "çalma" eylemi (haksız kazanç) sebebiyle
+                        haram olmuştur.</p>
+                </div>
+            </article>
+
+            <!-- 11 -->
+            <article class="card" style="grid-column: span 1; grid-row: span 2;">
+                <span class="card-number">Soru 11</span>
+                <h3>Fıkhi Hükümler Nelerdir?</h3>
+                <div class="card-content">
+                    <div class="definition-item">
+                        <span class="definition-title">Farz Nedir?</span>
+                        <p>Şâriin yapılmasını <strong>kesin delillerle</strong> ve bağlayıcı şekilde istediği fiiller.
+                        </p>
+                    </div>
+                    <div class="definition-item">
+                        <span class="definition-title">Haram Nedir?</span>
+                        <p>Şâriin yapılmasını <strong>kesin olarak yasakladığı</strong> fiiller.</p>
+                    </div>
+                    <div class="definition-item">
+                        <span class="definition-title">Vacip Nedir?</span>
+                        <p>Yapılması kesin istenen ancak delili <strong>zannî</strong> olan fiiller.</p>
+                    </div>
+                    <div class="definition-item">
+                        <span class="definition-title">Sünnet Nedir?</span>
+                        <p>Hz. Peygamber’in tavsiye ve örnek niteliğindeki davranışları.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 12 -->
+            <article class="card">
+                <span class="card-number">Soru 12</span>
+                <h3>Davranışların Hükümleri Nelerdir?</h3>
+                <div class="card-content">
+                    <ul>
+                        <li>
+                            <span><strong>A- Camide soğan/sarımsak:</strong> <br> <span class="badge badge-red">Tenzihen
+                                    Mekruh</span></span>
+                        </li>
+                        <li>
+                            <span><strong>B- Yemek seçmek:</strong> <br> <span class="badge">Mübah</span></span>
+                        </li>
+                        <li>
+                            <span><strong>C- Bayramda oruç:</strong> <br> <span class="badge badge-red">Haram / Tahrimen
+                                    Mekruh</span></span>
+                        </li>
+                        <li>
+                            <span><strong>D- Namazı terk:</strong> <br> <span
+                                    class="badge badge-red">Haram</span></span>
+                        </li>
+                        <li>
+                            <span><strong>E- Vitir namazı:</strong> <br> <span class="badge">Vacip</span></span>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 13 -->
+            <article class="card">
+                <span class="card-number">Soru 13</span>
+                <h3>Fıkıhta Deliller Nelerdir?</h3>
+                <div class="card-content">
+                    <p><strong>Asli Deliller:</strong> Kitap (Kur'an) ve Sünnet.</p>
+                    <br>
+                    <p><strong>Fer’i (Diğer) Deliller:</strong></p>
+                    <ul>
+                        <li>İcma</li>
+                        <li>Kıyas</li>
+                        <li>Sahabi kavli</li>
+                        <li>Örf, İstihsan</li>
+                        <li>Maslahat, Seddizerai</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 14 -->
+            <article class="card">
+                <span class="card-number">Soru 14</span>
+                <h3>Kur'an'dan Hüküm Çıkarma Yöntemi Nasıldır?</h3>
+                <div class="card-content">
+                    <ul>
+                        <li>Kur'an iç bütünlüğüyle ele alınmalı.</li>
+                        <li>Nüzul (iniş) sırası ve sebebi bilinmeli.</li>
+                        <li>Sahih sünnetle bağlantısı kurulmalı.</li>
+                        <li>Ayetin geldiği ortam ve şartlar analiz edilmeli.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 15 -->
+            <article class="card">
+                <span class="card-number">Soru 15</span>
+                <h3>Sünnetin Kur'an'a Göre Konumu Nasıldır?</h3>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Teyit:</strong> Hükümleri pekiştirir.</li>
+                        <li><strong>Tebyin:</strong> Kapalı olanları açıklar.</li>
+                        <li><strong>Takyit/Tahsis:</strong> Genel hükümleri sınırlandırır.</li>
+                        <li><strong>Teşri:</strong> Yeni hüküm koyar.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 17 -->
+            <article class="card">
+                <span class="card-number">Soru 17</span>
+                <h3>İcma Nedir ve Çeşitleri Nelerdir?</h3>
+                <div class="card-content">
+                    <p>Hz. Peygamber’den sonra müçtehitlerin bir konuda görüş birliğine varmasıdır.</p>
+                    <br>
+                    <ul>
+                        <li><strong>Sarih İcma:</strong> Herkesin görüşünü tek tek açıklaması.</li>
+                        <li><strong>Sükûti İcma:</strong> Bazıları konuşurken diğerlerinin sessiz kalmasıyla oluşan
+                            onay.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- 18 -->
+            <article class="card">
+                <span class="card-number">Soru 18</span>
+                <h3>Örf ile Belirlenenler Nelerdir?</h3>
+                <div class="card-content">
+                    <p>Bazı fıkhi meseleler o toplumun örfüne bakılarak çözülür.</p>
+                    <p><strong>Örnek:</strong> Nafaka miktarı ve boşanma tazminatları.</p>
+                </div>
+            </article>
+
+            <!-- 19 -->
+            <article class="card">
+                <span class="card-number">Soru 19</span>
+                <h3>Kıyas ve Unsurları Nelerdir?</h3>
+                <div class="card-content">
+                    <p><strong>Unsurlar:</strong> Asıl, Fer, İllet, Hüküm.</p>
+                    <div class="definition-item"
+                        style="margin-top:1rem; border:none; background: #f1f5f9; padding:10px; border-radius:8px;">
+                        <span class="definition-title">Örnek: Uyuşturucu</span>
+                        <p>Şarap (Asıl) haramdır, çünkü sarhoş eder (İllet). <br>Uyuşturucu da (Fer) sarhoş ettiği için
+                            (İllet) haramdır (Hüküm).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 20 -->
+            <article class="card">
+                <span class="card-number">Soru 20</span>
+                <h3>Seddizerai (Kötülüğe Giden Yolu Kapama) Nedir?</h3>
+                <div class="card-content">
+                    <p>Harama götüren yolların kapatılması ilkesidir.</p>
+                    <p><strong>Örnek:</strong> İçki masasında (içmese bile) yemek yemek yasaktır. Çünkü bu, harama zemin
+                        hazırlayabilir veya onu meşrulaştırabilir.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Fıkıh Dersi | <span class="footer-credit">Hamdi Şahin</span></p>
+    </footer>
+
+    <script>
+        // Simple search functionality
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.card');
+
+        searchInput.addEventListener('input', function (e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
